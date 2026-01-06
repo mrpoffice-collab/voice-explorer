@@ -50,7 +50,8 @@ export default function Home() {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to generate audio');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to generate audio');
       }
 
       const blob = await response.blob();
