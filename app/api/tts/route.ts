@@ -47,8 +47,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error('TTS Error:', error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: 'Failed to generate speech' },
+      { error: errorMessage },
       { status: 500 }
     );
   }
